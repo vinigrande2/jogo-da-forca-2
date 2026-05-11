@@ -1,27 +1,39 @@
-#container {
-  text-align: center;
-
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
+.forca-container {
+  display: flex;
+  justify-content: center;
+  margin: 20px 0;
+  background: #f4f4f4;
+  border-radius: 15px;
+  padding: 10px;
 }
 
-#container strong {
-  font-size: 20px;
-  line-height: 26px;
+.palavra-box {
+  margin: 30px 0;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  .letra-secreta {
+    font-size: 2rem;
+    font-weight: bold;
+    border-bottom: 3px solid var(--ion-color-primary);
+    min-width: 30px;
+    text-align: center;
+  }
 }
 
-#container p {
-  font-size: 16px;
-  line-height: 22px;
+.teclado {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(40px, 1fr));
+  gap: 5px;
+  max-width: 500px;
+  margin: 0 auto;
 
-  color: #8c8c8c;
-
-  margin: 0;
-}
-
-#container a {
-  text-decoration: none;
+  .btn-letra {
+    --padding-start: 0;
+    --padding-end: 0;
+    font-weight: bold;
+    height: 45px;
+  }
 }

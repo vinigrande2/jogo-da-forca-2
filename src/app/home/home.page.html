@@ -1,20 +1,53 @@
 <ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
+  <ion-toolbar color="primary">
+    <ion-title>Jogo da Forca</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding ion-text-center">
+  
+  <!-- Desenho da Forca com SVG -->
+  <div class="forca-container">
+    <svg width="200" height="200" viewBox="0 0 100 120">
+      <!-- Estrutura da Forca -->
+      <line x1="10" y1="110" x2="90" y2="110" stroke="var(--ion-color-dark)" stroke-width="3"/>
+      <line x1="30" y1="110" x2="30" y2="10" stroke="var(--ion-color-dark)" stroke-width="3"/>
+      <line x1="30" y1="10" x2="70" y2="10" stroke="var(--ion-color-dark)" stroke-width="3"/>
+      <line x1="70" y1="10" x2="70" y2="25" stroke="var(--ion-color-dark)" stroke-width="2"/>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+      <!-- Boneco (Renderização Condicional) -->
+      <circle *ngIf="erros >= 1" cx="70" cy="35" r="10" fill="none" stroke="var(--ion-color-danger)" stroke-width="2"/> <!-- Cabeça -->
+      <line *ngIf="erros >= 2" x1="70" y1="45" x2="70" y2="80" stroke="var(--ion-color-danger)" stroke-width="2"/> <!-- Corpo -->
+      <line *ngIf="erros >= 3" x1="70" y1="55" x2="50" y2="70" stroke="var(--ion-color-danger)" stroke-width="2"/> <!-- Braço L -->
+      <line *ngIf="erros >= 4" x1="70" y1="55" x2="90" y2="70" stroke="var(--ion-color-danger)" stroke-width="2"/> <!-- Braço R -->
+      <line *ngIf="erros >= 5" x1="70" y1="80" x2="55" y2="100" stroke="var(--ion-color-danger)" stroke-width="2"/> <!-- Perna L -->
+      <line *ngIf="erros >= 6" x1="70" y1="80" x2="85" y2="100" stroke="var(--ion-color-danger)" stroke-width="2"/> <!-- Perna R -->
+    </svg>
   </div>
+
+  <!-- Exibição das Letras (Tracinhos) -->
+  <div class="palavra-box">
+    <span *ngFor="let letra of exibicaoPalavra" class="letra-secreta">
+      {{ letra }}
+    </span>
+  </div>
+
+  <!-- Teclado Virtual -->
+  <div class="teclado">
+    <ion-button 
+      *ngFor="let letra of alfabeto" 
+      (click)="tentarLetra(letra)"
+      [disabled]="letrasUsadas.includes(letra)"
+      color="light"
+      size="small"
+      class="btn-letra">
+      {{ letra }}
+    </ion-button>
+  </div>
+
+  <ion-button expand="block" fill="clear" (click)="iniciarJogo()" class="ion-margin-top">
+    Reiniciar Partida
+  </ion-button>
+
 </ion-content>
+
